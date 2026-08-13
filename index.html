@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Productivity Workspace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">PW</span>
+      <div>
+        <strong>Productivity Workspace</strong>
+        <small>Tasks, goals, focus</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#projects">Projects</a>
+      <a href="#goals">Goals</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#focus">Focus</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="dashboard" class="topbar">
+      <div>
+        <p class="eyebrow">Today</p>
+        <h1>Personal Productivity Workspace</h1>
+        <p class="muted">Plan work, move tasks, track progress, and keep momentum visible.</p>
+      </div>
+      <button id="quickAdd" class="primary">+ Add task</button>
+    </section>
+
+    <section class="stats" aria-label="Productivity summary">
+      <article><span id="totalTasks">0</span><small>Total tasks</small></article>
+      <article><span id="doneTasks">0</span><small>Completed</small></article>
+      <article><span id="dueSoon">0</span><small>Due soon</small></article>
+      <article><span id="focusScore">0%</span><small>Productivity score</small></article>
+    </section>
+
+    <section class="layout">
+      <section id="tasks" class="panel wide">
+        <div class="panel-head">
+          <div>
+            <h2>Task Manager</h2>
+            <p class="muted">Create, filter, sort, prioritize, and update tasks.</p>
+          </div>
+        </div>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" required placeholder="Task name">
+          <select id="taskProject"></select>
+          <select id="taskPriority">
+            <option>High</option><option selected>Medium</option><option>Low</option>
+          </select>
+          <input id="taskDue" type="date">
+          <button class="primary">Save</button>
+        </form>
+        <div class="filters">
+          <input id="search" placeholder="Search tasks">
+          <select id="filterStatus">
+            <option value="all">All statuses</option>
+            <option value="todo">To do</option>
+            <option value="doing">Doing</option>
+            <option value="done">Done</option>
+          </select>
+          <select id="sortBy">
+            <option value="due">Sort by due date</option>
+            <option value="priority">Sort by priority</option>
+            <option value="project">Sort by project</option>
+          </select>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section id="projects" class="panel">
+        <h2>Projects</h2>
+        <form id="projectForm" class="inline-form">
+          <input id="projectName" placeholder="New project" required>
+          <button>Add</button>
+        </form>
+        <div id="projectList" class="project-list"></div>
+      </section>
+    </section>
+
+    <section class="panel" aria-label="Kanban board">
+      <div class="panel-head"><h2>Kanban Board</h2><p class="muted">Drag tasks between columns.</p></div>
+      <div id="kanban" class="kanban"></div>
+    </section>
+
+    <section class="layout">
+      <section id="goals" class="panel">
+        <h2>Goals</h2>
+        <form id="goalForm" class="inline-form">
+          <input id="goalName" placeholder="Goal name" required>
+          <input id="goalTarget" type="number" min="1" value="10">
+          <button>Add</button>
+        </form>
+        <div id="goalList"></div>
+      </section>
+
+      <section id="calendar" class="panel">
+        <h2>Calendar</h2>
+        <div id="calendarGrid" class="calendar"></div>
+      </section>
+    </section>
+
+    <section class="layout">
+      <section id="analytics" class="panel">
+        <h2>Productivity Analytics</h2>
+        <canvas id="chart" width="700" height="300" aria-label="Productivity chart"></canvas>
+      </section>
+      <section id="focus" class="panel">
+        <h2>Pomodoro Timer</h2>
+        <div id="timer">25:00</div>
+        <div class="timer-actions">
+          <button id="startTimer" class="primary">Start</button>
+          <button id="resetTimer">Reset</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
